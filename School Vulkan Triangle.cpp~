@@ -11,6 +11,7 @@
 #include <optional>
 #include <set>
 #include <cstdint>
+#include <fstream>
 
 const uint32_t WIDTH = 800;
 const uint32_t HEIGHT = 600;
@@ -268,49 +269,66 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	}
     }
 
+    static std::vector<char> readFile(const std::string& filename) {
+
+	    std::ifstream file(filename, std::ios::ate | std::ios::binary);
+
+	    if(!file.is_open()) {
+
+		    throw std::runtime_error("failed to open file!");
+	    }
+
+	    size_t fileSize = (size_t) file.tellg();
+	    std::vector<char> buffer(fileSize);
+
+	    file.seekg(0);
+	    file.read(buffer.data(), fileSize);
+
+	    file.close();
+
+	    return buffer;
+    }
+
+    VkShaderModule createShaderModule(const std::vector<char>& code) {
+
+	    VkShaderModuleCreateInfo createInfo{};
+	    createInfo.sType = 	VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
+	    createInfo.codeSize = code.size();
+	    createInfo.pCode = reinterpret_cast<const uint32_t*>(code.data());
+	    
+	    VkShaderModule shaderModule;
+	    if (vkCreateShaderModule(device, &createInfo, nullptr, &shaderModule) != 
+		VK_SUCCESS) {
+
+		throw std::runtime_error("failed to create shader module!");
+
+	    }
+
+	return shaderModule;
+    }
+
     void createGraphicsPipeline() {
 
-	vec2 positions[3] = vec2[](
+	   auto vertShaderCode = readFile("shaders/vert.spv");
+	   auto fragShaderCode = readFile("shaders/frag.spv");
+		
+	   VkShaderModule vertShaderModule = createShaderModule(vertShaderCode);
+	   VkShaderModule fragShaderModule = createShaderModule(fragShaderCode);
 
-		vec2(0.0, -0.5),
-		vec2(0.5, 0.5),
-		vec2(-0.5, 0.5)
-	);
+	   VkPipelineShaderStageCreateInfo vertShaderStageInfo{};
+	   vertShaderStageInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+	   vertShaderStageInfo.stage = VK_SHADER_STAGE_VERTEX_BIT; 
+	   vertShaderStageInfo.module = vertShaderModule;
+	   vertShaderStageInfo.pName = "main";
 
-	void main() {
+	   VkPipelineShaderStageCreateInfo fragShaderStageInfo{};
+	   fragShaderStageInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+	   fragShaderStageInfo.stage = VK_SHADER_STAGE_FRAGMENT_BIT;
+	   fragShaderStageInfo.module = fragShaderModule;
+	   fragShaderStageInfo.pName = "main";
 
-		gl_Position = vec4(positions[gl_VertexIndex], 0.0, 1.0);
-	}
-
-
-	vec3 colors[3] = vec3[](
-
-		vec3(1.0, 0.0, 0.0),
-		vec3(0.0, 1.0, 0.0),
-		vec3(0.0, 0.0, 1.0)
-	);
-
-	layout(location = 0) out vec4 outColor;
-
-	void main() {
-		outColor = vec4(1.0, 0.0, 0.0, 1.0);
-	}
-
-	layout(location = 0) out vec3 fragColor;
-
-	void main() {
-
-		gl_Position = vec4(positions[gl_VertexIndex], 0.0, 1.0);
-		fragColor = colors[gl_VertexIndex];
-	}
-
-	layout(location = 0) in vec3 fragColor;
-
-	void main() {
-
-		outColor = vec4(fragColor, 1.0);
-	}
-	
+	vkDestroyShaderModule(device, fragShaderModule, nullptr);
+	vkDestroyShaderModule(device, vertShaderModule, nullptr);
     }
 
     void mainLoop() {
