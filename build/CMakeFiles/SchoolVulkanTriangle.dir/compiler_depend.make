@@ -63,8 +63,10 @@ CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj: C:/Users/Stu
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/vadefs.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/wchar.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/wctype.h \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/algorithm \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/backward/binders.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bit \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/algorithmfwd.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/alloc_traits.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/allocator.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/basic_ios.h \
@@ -111,6 +113,8 @@ CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj: C:/Users/Stu
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/predefined_ops.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ptr_traits.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/range_access.h \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ranges_algo.h \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ranges_algobase.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ranges_base.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ranges_cmp.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ranges_util.h \
@@ -119,16 +123,19 @@ CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj: C:/Users/Stu
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stdexcept_except.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stdexcept_throw.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stdexcept_throwfwd.h \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_algo.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_algobase.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_bvector.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_construct.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_function.h \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_heap.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_iterator.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_iterator_base_funcs.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_iterator_base_types.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_multiset.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_pair.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_set.h \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_tempbuf.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_tree.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_uninitialized.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_vector.h \
@@ -136,6 +143,7 @@ CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj: C:/Users/Stu
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/streambuf_iterator.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/string_view.tcc \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stringfwd.h \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/uniform_int_dist.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/uses_allocator.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/uses_allocator_args.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/utility.h \
@@ -147,6 +155,7 @@ CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj: C:/Users/Stu
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/compare \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/concepts \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/cstddef \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/cstdint \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/cstdio \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/cstdlib \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/cstring \
@@ -171,6 +180,8 @@ CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj: C:/Users/Stu
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/numbers \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/optional \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/ostream \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/pstl/execution_defs.h \
+  C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/pstl/glue_algorithm_defs.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/pstl/pstl_config.h \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/set \
   C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/stdexcept \
@@ -227,8 +238,6 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gc
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/include/vk_video/vulkan_video_codec_h264std_encode.h:
 
-C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bit:
-
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/stdio.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/include/vk_video/vulkan_video_codec_h264std_decode.h:
@@ -252,6 +261,8 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gc
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/include/vk_video/vulkan_video_codec_h265std_encode.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/stdint.h:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/algorithm:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/corecrt_stdio_config.h:
 
@@ -325,6 +336,8 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/limits.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/iostream:
 
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_tempbuf.h:
+
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/locale.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/malloc.h:
@@ -360,6 +373,12 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gc
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/swprintf.inl:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/include/sys/timeb.h:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/pstl/execution_defs.h:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bit:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/algorithmfwd.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/alloc_traits.h:
 
@@ -439,6 +458,8 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gc
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ostream_insert.h:
 
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/pstl/glue_algorithm_defs.h:
+
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ostream_print.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/predefined_ops.h:
@@ -446,6 +467,10 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gc
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ptr_traits.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/range_access.h:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ranges_algo.h:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/ranges_algobase.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stdexcept_except.h:
 
@@ -467,6 +492,8 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gc
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stdexcept_throwfwd.h:
 
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_algo.h:
+
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_algobase.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_bvector.h:
@@ -477,9 +504,11 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gc
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_function.h:
 
-C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_iterator_base_funcs.h:
-
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_iterator_base_types.h:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_heap.h:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_iterator_base_funcs.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stl_multiset.h:
 
@@ -500,6 +529,8 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gc
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/vector:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/stringfwd.h:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/bits/uniform_int_dist.h:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/ext/string_conversions.h:
 
@@ -524,6 +555,8 @@ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gc
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/concepts:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/cstddef:
+
+C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/cstdint:
 
 C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/include/c++/cstdio:
 
