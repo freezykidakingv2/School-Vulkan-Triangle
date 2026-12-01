@@ -1,0 +1,10 @@
+
+CompileFlags:
+  CompilationDatabase: build
+  Compiler: C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/c++.exe
+
+  Add:
+    - --target=x86_64-w64-mingw32
+
+  Remove:
+    - -f*
