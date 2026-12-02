@@ -11,11 +11,11 @@ events:
   -
     kind: "find-v1"
     backtrace:
-      - "cmake-4.5.0-windows-x86_64/share/cmake-4.5/Modules/CMakeMinGWFindMake.cmake:5 (find_program)"
+      - "cmake-4.5.0-windows-x86_64/share/cmake-4.5/Modules/CMakeNinjaFindMake.cmake:5 (find_program)"
       - "CMakeLists.txt:4 (project)"
     mode: "program"
     variable: "CMAKE_MAKE_PROGRAM"
-    description: "Path to a program."
+    description: "Program used to build from build.ninja files."
     settings:
       SearchFramework: "NEVER"
       SearchAppBundle: "NEVER"
@@ -25,11 +25,13 @@ events:
       CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
       CMAKE_FIND_USE_INSTALL_PREFIX: true
     names:
-      - "mingw32-make.exe"
+      - "ninja-build"
+      - "ninja"
+      - "samu"
     candidate_directories:
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/sbin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/"
       - "C:/Windows/System32/"
       - "C:/Windows/"
       - "C:/Windows/System32/wbem/"
@@ -39,47 +41,125 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
-      - "/REGISTRY-NOTFOUND/bin/"
-      - "c:/MinGW/bin/"
-      - "/MinGW/bin/"
-      - "/REGISTRY-NOTFOUND/MinGW/bin/"
     searched_directories:
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/bin/mingw32-make.exe.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/bin/mingw32-make.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/sbin/mingw32-make.exe.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/sbin/mingw32-make.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/mingw32-make.exe.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/mingw32-make.exe"
-      - "C:/Windows/System32/mingw32-make.exe.com"
-      - "C:/Windows/System32/mingw32-make.exe"
-      - "C:/Windows/mingw32-make.exe.com"
-      - "C:/Windows/mingw32-make.exe"
-      - "C:/Windows/System32/wbem/mingw32-make.exe.com"
-      - "C:/Windows/System32/wbem/mingw32-make.exe"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/mingw32-make.exe.com"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/mingw32-make.exe"
-      - "C:/Windows/System32/OpenSSH/mingw32-make.exe.com"
-      - "C:/Windows/System32/OpenSSH/mingw32-make.exe"
-      - "C:/Users/Student/AppData/Local/Muse Hub/lib/mingw32-make.exe.com"
-      - "C:/Users/Student/AppData/Local/Muse Hub/lib/mingw32-make.exe"
-      - "C:/Program Files/Shield/mingw32-make.exe.com"
-      - "C:/Program Files/Shield/mingw32-make.exe"
-      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/mingw32-make.exe.com"
-      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/mingw32-make.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/mingw32-make.exe.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/mingw32-make.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/mingw32-make.exe.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/mingw32-make.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/mingw32-make.exe.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/mingw32-make.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/mingw32-make.exe.com"
-    found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/mingw32-make.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/ninja-build.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/ninja-build.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/ninja-build"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/ninja.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/ninja.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/ninja"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/samu.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/samu.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/samu"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/ninja-build.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/ninja-build.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/ninja-build"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/ninja.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/ninja.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/ninja"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/samu.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/samu.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/samu"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/ninja-build.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/ninja-build.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/ninja-build"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/ninja.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/ninja.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/ninja"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/samu.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/samu.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/samu"
+      - "C:/Windows/System32/ninja-build.com"
+      - "C:/Windows/System32/ninja-build.exe"
+      - "C:/Windows/System32/ninja-build"
+      - "C:/Windows/System32/ninja.com"
+      - "C:/Windows/System32/ninja.exe"
+      - "C:/Windows/System32/ninja"
+      - "C:/Windows/System32/samu.com"
+      - "C:/Windows/System32/samu.exe"
+      - "C:/Windows/System32/samu"
+      - "C:/Windows/ninja-build.com"
+      - "C:/Windows/ninja-build.exe"
+      - "C:/Windows/ninja-build"
+      - "C:/Windows/ninja.com"
+      - "C:/Windows/ninja.exe"
+      - "C:/Windows/ninja"
+      - "C:/Windows/samu.com"
+      - "C:/Windows/samu.exe"
+      - "C:/Windows/samu"
+      - "C:/Windows/System32/wbem/ninja-build.com"
+      - "C:/Windows/System32/wbem/ninja-build.exe"
+      - "C:/Windows/System32/wbem/ninja-build"
+      - "C:/Windows/System32/wbem/ninja.com"
+      - "C:/Windows/System32/wbem/ninja.exe"
+      - "C:/Windows/System32/wbem/ninja"
+      - "C:/Windows/System32/wbem/samu.com"
+      - "C:/Windows/System32/wbem/samu.exe"
+      - "C:/Windows/System32/wbem/samu"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja-build.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja-build.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja-build"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/ninja"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/samu.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/samu.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/samu"
+      - "C:/Windows/System32/OpenSSH/ninja-build.com"
+      - "C:/Windows/System32/OpenSSH/ninja-build.exe"
+      - "C:/Windows/System32/OpenSSH/ninja-build"
+      - "C:/Windows/System32/OpenSSH/ninja.com"
+      - "C:/Windows/System32/OpenSSH/ninja.exe"
+      - "C:/Windows/System32/OpenSSH/ninja"
+      - "C:/Windows/System32/OpenSSH/samu.com"
+      - "C:/Windows/System32/OpenSSH/samu.exe"
+      - "C:/Windows/System32/OpenSSH/samu"
+      - "C:/Users/Student/AppData/Local/Muse Hub/lib/ninja-build.com"
+      - "C:/Users/Student/AppData/Local/Muse Hub/lib/ninja-build.exe"
+      - "C:/Users/Student/AppData/Local/Muse Hub/lib/ninja-build"
+      - "C:/Users/Student/AppData/Local/Muse Hub/lib/ninja.com"
+      - "C:/Users/Student/AppData/Local/Muse Hub/lib/ninja.exe"
+      - "C:/Users/Student/AppData/Local/Muse Hub/lib/ninja"
+      - "C:/Users/Student/AppData/Local/Muse Hub/lib/samu.com"
+      - "C:/Users/Student/AppData/Local/Muse Hub/lib/samu.exe"
+      - "C:/Users/Student/AppData/Local/Muse Hub/lib/samu"
+      - "C:/Program Files/Shield/ninja-build.com"
+      - "C:/Program Files/Shield/ninja-build.exe"
+      - "C:/Program Files/Shield/ninja-build"
+      - "C:/Program Files/Shield/ninja.com"
+      - "C:/Program Files/Shield/ninja.exe"
+      - "C:/Program Files/Shield/ninja"
+      - "C:/Program Files/Shield/samu.com"
+      - "C:/Program Files/Shield/samu.exe"
+      - "C:/Program Files/Shield/samu"
+      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/ninja-build.com"
+      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/ninja-build.exe"
+      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/ninja-build"
+      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/ninja.com"
+      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/ninja.exe"
+      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/ninja"
+      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/samu.com"
+      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/samu.exe"
+      - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/samu"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/ninja-build.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/ninja-build.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/ninja-build"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/ninja.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/ninja.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/ninja"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/samu.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/samu.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/samu"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/ninja-build.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/ninja-build.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/ninja-build"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/ninja.com"
+    found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/ninja.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -90,9 +170,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -128,9 +207,8 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
     searched_directories:
       - "C:/Windows/System32/c++.com"
       - "C:/Windows/System32/c++.exe"
@@ -321,32 +399,32 @@ events:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/dpclang++.com"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/dpclang++.exe"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/dpclang++"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/c++.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/c++.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/c++"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/g++.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/g++.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/g++"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/cl.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/cl.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/cl"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/bcc.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/bcc.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/bcc"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/icx.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/icx.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/icx"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/clang++.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/clang++.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/clang++"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/dpclang++.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/dpclang++.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/dpclang++"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/c++.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/c++.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/c++"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/g++.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/g++.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/g++"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cl.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cl.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cl"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bcc.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bcc.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bcc"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/icx.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/icx.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/icx"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/clang++.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/clang++.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/clang++"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/dpclang++.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/dpclang++.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/dpclang++"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/c++.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/c++.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -357,9 +435,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -387,7 +464,7 @@ events:
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/share/cmake-4.5/Modules/CMakeCXXCompilerId.cpp.in"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -398,9 +475,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "message-v1"
     backtrace:
@@ -453,14 +529,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/ar.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/ar.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -471,9 +546,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -504,14 +578,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/ranlib.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/ranlib.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -522,9 +595,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -555,14 +627,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/strip.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/strip.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -573,9 +644,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -606,14 +676,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/ld.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/ld.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -624,9 +693,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -657,14 +725,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/nm.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/nm.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -675,9 +742,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -708,14 +774,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/objdump.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/objdump.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -726,9 +791,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -759,14 +823,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/objcopy.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/objcopy.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -777,9 +840,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -810,14 +872,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/readelf.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/readelf.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -828,9 +889,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -861,14 +921,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/dlltool.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/dlltool.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -879,9 +938,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -912,14 +970,13 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/addr2line.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/addr2line.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -930,9 +987,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -963,8 +1019,7 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/tapi.com"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/tapi.exe"
@@ -996,16 +1051,13 @@ events:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/tapi.com"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/tapi.exe"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/tapi"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/tapi.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/tapi.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/tapi"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/tapi.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/tapi.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/tapi"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/tapi.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/tapi.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/tapi"
     found: false
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -1016,9 +1068,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -1052,8 +1103,7 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/gcc-ar-16.2.com"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/gcc-ar-16.2.exe"
@@ -1068,7 +1118,7 @@ events:
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/gcc-ar.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -1079,9 +1129,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -1115,8 +1164,7 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
     searched_directories:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/gcc-ranlib-16.2.com"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/gcc-ranlib-16.2.exe"
@@ -1131,7 +1179,7 @@ events:
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/gcc-ranlib.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -1142,9 +1190,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -1168,9 +1215,9 @@ events:
       - "windres"
       - "windres"
     candidate_directories:
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/sbin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/"
       - "C:/Windows/System32/"
       - "C:/Windows/"
       - "C:/Windows/System32/wbem/"
@@ -1180,9 +1227,8 @@ events:
       - "C:/Program Files/Shield/"
       - "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/"
       - "C:/Program Files/bin/"
       - "C:/Program Files/sbin/"
       - "C:/Program Files/"
@@ -1196,15 +1242,15 @@ events:
       - "C:/Program Files (x86)/SchoolVulkanTriangle/sbin/"
       - "C:/Program Files (x86)/SchoolVulkanTriangle/"
     searched_directories:
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/bin/windres.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/bin/windres.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/bin/windres"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/sbin/windres.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/sbin/windres.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/sbin/windres"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/windres.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/windres.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/windres"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/windres.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/windres.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/bin/windres"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/windres.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/windres.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/sbin/windres"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/windres.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/windres.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/windres"
       - "C:/Windows/System32/windres.com"
       - "C:/Windows/System32/windres.exe"
       - "C:/Windows/System32/windres"
@@ -1232,14 +1278,14 @@ events:
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/windres.com"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/windres.exe"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/windres"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/windres.com"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/windres.exe"
-      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vim/vim92/windres"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/windres.com"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/windres.exe"
+      - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/windres"
       - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/windres.com"
     found: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/windres.exe"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -1250,9 +1296,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
       CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/SchoolVulkanTriangle"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "C:/Program Files"
@@ -1268,8 +1313,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-cke3u2"
-      binary: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-cke3u2"
+      source: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-q2auth"
+      binary: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-q2auth"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1280,13 +1325,10 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: false
       stdout: |
-        Change Dir: 'C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-cke3u2'
+        Change Dir: 'C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-q2auth'
         
-        Run Build Command(s): C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/cmake.exe -E env VERBOSE=1 C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/mingw32-make.exe -f Makefile cmTC_6cdbf/fast
-        C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/mingw32-make.exe  -f CMakeFiles\\cmTC_6cdbf.dir\\build.make CMakeFiles/cmTC_6cdbf.dir/build
-        mingw32-make.exe[1]: Entering directory `C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-cke3u2'
-        Building CXX object CMakeFiles/cmTC_6cdbf.dir/CMakeCXXCompilerABI.cpp.obj
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe   -v -o CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj -c C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp
+        Run Build Command(s): C:/Users/Student/Documents/School-Vulkan-Triangle-main/ninja.exe -v cmTC_25d9e
+        [1/2] C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe   -v -o CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj -c C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe
         Target: x86_64-w64-mingw32
@@ -1294,8 +1336,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 16.2.0 (GCC) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles\\cmTC_6cdbf.dir\\'
-         C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/cc1plus.exe -quiet -v -iprefix C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/ -D__USE_MINGW_ACCESS -D_REENTRANT C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles\\cmTC_6cdbf.dir\\ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=core2 -version -o C:\\Users\\Student\\AppData\\Local\\Temp\\cckflNRC.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles/cmTC_25d9e.dir/'
+         C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/cc1plus.exe -quiet -v -iprefix C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/ -D__USE_MINGW_ACCESS -D_REENTRANT C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_25d9e.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=core2 -version -o C:\\Users\\Student\\AppData\\Local\\Temp\\ccxwgdp7.s
         GNU C++20 (GCC) version 16.2.0 (x86_64-w64-mingw32)
         	compiled by GNU C version 16.2.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version isl-0.27-GMP
         
@@ -1317,14 +1359,13 @@ events:
          C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/../../../include
         End of search list.
         Compiler executable checksum: 60c27f1c7440bbd55c3775dcb3ee4fce
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles\\cmTC_6cdbf.dir\\'
-         C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/as.exe -v -o CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj C:\\Users\\Student\\AppData\\Local\\Temp\\cckflNRC.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles/cmTC_25d9e.dir/'
+         C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/as.exe -v -o CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj C:\\Users\\Student\\AppData\\Local\\Temp\\ccxwgdp7.s
         GNU assembler version 2.46.1 (x86_64-w64-mingw32) using BFD version (GNU Binutils) 2.46.1
         COMPILER_PATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/
         LIBRARY_PATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_6cdbf.exe
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin\\cmake.exe -E cmake_link_script CMakeFiles\\cmTC_6cdbf.dir\\link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.'
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe  -v -Wl,-v CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_25d9e.exe -Wl,--out-implib,libcmTC_25d9e.dll.a -Wl,--major-image-version,0,--minor-image-version,0   && cd ."
         Using built-in specs.
         COLLECT_GCC=C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe
         COLLECT_LTO_WRAPPER=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe
@@ -1335,16 +1376,12 @@ events:
         gcc version 16.2.0 (GCC) 
         COMPILER_PATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/
         LIBRARY_PATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib/;C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_6cdbf.exe' '-mtune=generic' '-march=core2' '-dumpdir' 'cmTC_6cdbf.'
-         C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/collect2.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\cciS3cIT.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_6cdbf.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v --whole-archive CMakeFiles\\cmTC_6cdbf.dir/objects.a --no-whole-archive --out-implib libcmTC_6cdbf.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_25d9e.exe' '-mtune=generic' '-march=core2' '-dumpdir' 'cmTC_25d9e.'
+         C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/collect2.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\ccRUQapg.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_25d9e.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_25d9e.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o
         collect2 version 16.2.0
-        C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\cciS3cIT.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_6cdbf.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v --whole-archive CMakeFiles\\cmTC_6cdbf.dir/objects.a --no-whole-archive --out-implib libcmTC_6cdbf.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o
+        C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\ccRUQapg.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_25d9e.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_25d9e.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o
         GNU ld (GNU Binutils) 2.46.1
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_6cdbf.exe' '-mtune=generic' '-march=core2' '-dumpdir' 'cmTC_6cdbf.'
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin\\cmake.exe -E rm -f CMakeFiles\\cmTC_6cdbf.dir/objects.a
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\ar.exe qc CMakeFiles\\cmTC_6cdbf.dir/objects.a @CMakeFiles\\cmTC_6cdbf.dir\\objects1.rsp
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe  -v -Wl,-v -Wl,--whole-archive CMakeFiles\\cmTC_6cdbf.dir/objects.a -Wl,--no-whole-archive -o cmTC_6cdbf.exe -Wl,--out-implib,libcmTC_6cdbf.dll.a -Wl,--major-image-version,0,--minor-image-version,0
-        mingw32-make.exe[1]: Leaving directory `C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-cke3u2'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_25d9e.exe' '-mtune=generic' '-march=core2' '-dumpdir' 'cmTC_25d9e.'
         
       exitCode: 0
   -
@@ -1383,13 +1420,10 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)(\\.exe)?"?( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
-        ignore line: [Change Dir: 'C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-cke3u2']
+        ignore line: [Change Dir: 'C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-q2auth']
         ignore line: []
-        ignore line: [Run Build Command(s): C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/cmake.exe -E env VERBOSE=1 C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/mingw32-make.exe -f Makefile cmTC_6cdbf/fast]
-        ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/mingw32-make.exe  -f CMakeFiles\\cmTC_6cdbf.dir\\build.make CMakeFiles/cmTC_6cdbf.dir/build]
-        ignore line: [mingw32-make.exe[1]: Entering directory `C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-cke3u2']
-        ignore line: [Building CXX object CMakeFiles/cmTC_6cdbf.dir/CMakeCXXCompilerABI.cpp.obj]
-        ignore line: [C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe   -v -o CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj -c C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): C:/Users/Student/Documents/School-Vulkan-Triangle-main/ninja.exe -v cmTC_25d9e]
+        ignore line: [[1/2] C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe   -v -o CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj -c C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe]
         ignore line: [Target: x86_64-w64-mingw32]
@@ -1397,8 +1431,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 16.2.0 (GCC) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles\\cmTC_6cdbf.dir\\']
-        ignore line: [ C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/cc1plus.exe -quiet -v -iprefix C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/ -D__USE_MINGW_ACCESS -D_REENTRANT C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\share\\cmake-4.5\\Modules\\CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles\\cmTC_6cdbf.dir\\ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=core2 -version -o C:\\Users\\Student\\AppData\\Local\\Temp\\cckflNRC.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles/cmTC_25d9e.dir/']
+        ignore line: [ C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/cc1plus.exe -quiet -v -iprefix C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/ -D__USE_MINGW_ACCESS -D_REENTRANT C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/share/cmake-4.5/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_25d9e.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=core2 -version -o C:\\Users\\Student\\AppData\\Local\\Temp\\ccxwgdp7.s]
         ignore line: [GNU C++20 (GCC) version 16.2.0 (x86_64-w64-mingw32)]
         ignore line: [	compiled by GNU C version 16.2.0  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.3.1  isl version isl-0.27-GMP]
         ignore line: []
@@ -1420,8 +1454,8 @@ events:
         ignore line: [ C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/lib/gcc/../../../include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: 60c27f1c7440bbd55c3775dcb3ee4fce]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles\\cmTC_6cdbf.dir\\']
-        ignore line: [ C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/as.exe -v -o CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj C:\\Users\\Student\\AppData\\Local\\Temp\\cckflNRC.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles/cmTC_25d9e.dir/']
+        ignore line: [ C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/as.exe -v -o CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj C:\\Users\\Student\\AppData\\Local\\Temp\\ccxwgdp7.s]
         ignore line: [GNU assembler version 2.46.1 (x86_64-w64-mingw32) using BFD version (GNU Binutils) 2.46.1]
         ignore line: [COMPILER_PATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/]
         ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/]
@@ -1432,9 +1466,8 @@ events:
         ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib/]
         ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib/]
         ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles\\cmTC_6cdbf.dir\\CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_6cdbf.exe]
-        ignore line: [C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin\\cmake.exe -E cmake_link_script CMakeFiles\\cmTC_6cdbf.dir\\link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-mtune=generic' '-march=core2' '-dumpdir' 'CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe  -v -Wl -v CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_25d9e.exe -Wl --out-implib libcmTC_25d9e.dll.a -Wl --major-image-version 0 --minor-image-version 0   && cd ."]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe]
         ignore line: [COLLECT_LTO_WRAPPER=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe]
@@ -1452,13 +1485,13 @@ events:
         ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib/]
         ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib/]
         ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_6cdbf.exe' '-mtune=generic' '-march=core2' '-dumpdir' 'cmTC_6cdbf.']
-        link line: [ C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/collect2.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\cciS3cIT.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_6cdbf.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v --whole-archive CMakeFiles\\cmTC_6cdbf.dir/objects.a --no-whole-archive --out-implib libcmTC_6cdbf.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_25d9e.exe' '-mtune=generic' '-march=core2' '-dumpdir' 'cmTC_25d9e.']
+        link line: [ C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/collect2.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\ccRUQapg.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_25d9e.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_25d9e.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o]
           arg [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/collect2.exe] ==> ignore
           arg [-plugin] ==> ignore, skip following value
           arg [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll] ==> skip value of -plugin
           arg [-plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe] ==> ignore
-          arg [-plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\cciS3cIT.res] ==> ignore
+          arg [-plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\ccRUQapg.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lmingw32] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lmingwex] ==> ignore
@@ -1478,7 +1511,7 @@ events:
           arg [i386pep] ==> ignore
           arg [-Bdynamic] ==> search dynamic
           arg [-o] ==> ignore, skip following value
-          arg [cmTC_6cdbf.exe] ==> skip value of -o
+          arg [cmTC_25d9e.exe] ==> skip value of -o
           arg [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o] ==> obj [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o]
           arg [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o] ==> obj [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o]
           arg [-LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0] ==> dir [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0]
@@ -1488,11 +1521,9 @@ events:
           arg [-LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib] ==> dir [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib]
           arg [-LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..] ==> dir [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..]
           arg [-v] ==> ignore
-          arg [--whole-archive] ==> ignore
-          arg [CMakeFiles\\cmTC_6cdbf.dir/objects.a] ==> ignore
-          arg [--no-whole-archive] ==> ignore
+          arg [CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj] ==> ignore
           arg [--out-implib] ==> ignore
-          arg [libcmTC_6cdbf.dll.a] ==> ignore
+          arg [libcmTC_25d9e.dll.a] ==> ignore
           arg [--major-image-version] ==> ignore
           arg [0] ==> ignore
           arg [--minor-image-version] ==> ignore
@@ -1515,9 +1546,9 @@ events:
           arg [-lkernel32] ==> lib [kernel32]
           arg [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o] ==> obj [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o]
         ignore line: [collect2 version 16.2.0]
-        link line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\cciS3cIT.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_6cdbf.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v --whole-archive CMakeFiles\\cmTC_6cdbf.dir/objects.a --no-whole-archive --out-implib libcmTC_6cdbf.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o] ==> linker [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe]
-        link line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\cciS3cIT.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_6cdbf.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v --whole-archive CMakeFiles\\cmTC_6cdbf.dir/objects.a --no-whole-archive --out-implib libcmTC_6cdbf.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o] ==> linker architecture flags [-m;i386pep]
-        ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\cciS3cIT.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_6cdbf.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v --whole-archive CMakeFiles\\cmTC_6cdbf.dir/objects.a --no-whole-archive --out-implib libcmTC_6cdbf.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o]
+        link line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\ccRUQapg.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_25d9e.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_25d9e.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o] ==> linker [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe]
+        link line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\ccRUQapg.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_25d9e.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_25d9e.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o] ==> linker architecture flags [-m;i386pep]
+        ignore line: [C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/bin/ld.exe -plugin C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/liblto_plugin.dll -plugin-opt=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/lto-wrapper.exe -plugin-opt=-fresolution=C:\\Users\\Student\\AppData\\Local\\Temp\\ccRUQapg.res -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-ladvapi32 -plugin-opt=-pass-through=-lshell32 -plugin-opt=-pass-through=-luser32 -plugin-opt=-pass-through=-lkernel32 -plugin-opt=-pass-through=-lmingw32 -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lmingwex -plugin-opt=-pass-through=-lmsvcrt -plugin-opt=-pass-through=-lkernel32 -m i386pep -Bdynamic -o cmTC_25d9e.exe C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib/crt2.o C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtbegin.o -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0 -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../..//../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../../x86_64-w64-mingw32/lib -LC:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_25d9e.dir/CMakeCXXCompilerABI.cpp.obj --out-implib libcmTC_25d9e.dll.a --major-image-version 0 --minor-image-version 0 -lstdc++ -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/crtend.o]
         linker tool for 'CXX': C:/Users/Student/Documents/School-Vulkan-Triangle-main/x86_64-w64-mingw32/bin/ld.exe -m;i386pep
         remove lib [msvcrt]
         remove lib [msvcrt]
@@ -1612,36 +1643,297 @@ events:
         mode: "cps"
         reason: "no_exist"
       -
-        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/VulkanLoaderConfig.cmake"
+        path: "C:/Windows/System32/VulkanLoaderConfig.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/vulkanloader-config.cmake"
+        path: "C:/Windows/System32/vulkanloader-config.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/cps/VulkanLoader.cps"
+        path: "C:/Windows/System32/lib/cps/VulkanLoader.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/cps/vulkanloader.cps"
+        path: "C:/Windows/System32/lib/cps/vulkanloader.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/share/cps/VulkanLoader.cps"
+        path: "C:/Windows/System32/share/cps/VulkanLoader.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/share/cps/vulkanloader.cps"
+        path: "C:/Windows/System32/share/cps/vulkanloader.cps"
         mode: "cps"
         reason: "no_exist"
-    found:
-      path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/cmake/VulkanLoader/VulkanLoaderConfig.cmake"
-      mode: "config"
-      version: "1.4.368"
+      -
+        path: "C:/Windows/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found: null
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "%VULKAN_DIR%\\install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -1652,15 +1944,413 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
       CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/SchoolVulkanTriangle"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "C:/Program Files"
         - "C:/Program Files (x86)"
         - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64"
         - "C:/Program Files (x86)/SchoolVulkanTriangle"
+...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:13 (find_package)"
+    name: "VulkanLoader"
+    configs:
+      -
+        filename: "VulkanLoader.cps"
+        kind: "cps"
+      -
+        filename: "vulkanloader.cps"
+        kind: "cps"
+      -
+        filename: "VulkanLoaderConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "vulkanloader-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "VulkanLoader"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/lib/cmake/VulkanLoader/VulkanLoader.cps"
+        mode: "none?"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/lib/cmake/VulkanLoader/vulkanloader.cps"
+        mode: "none?"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/lib/cmake/VulkanLoader/VulkanLoaderConfig.cmake"
+        mode: "none?"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/%VULKAN_DIR%/install/lib/cmake/VulkanLoader/vulkanloader-config.cmake"
+        mode: "none?"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/pkgRedirects/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/pkgRedirects/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/pkgRedirects/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/pkgRedirects/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/pkgRedirects/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/pkgRedirects/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Muse Hub/lib/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Shield/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/AppData/Local/Microsoft/WindowsApps/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/VulkanLoaderConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/vulkanloader-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/lib/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/lib/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/share/cps/VulkanLoader.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/share/cps/vulkanloader.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found: null
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "%VULKAN_DIR%\\install"
+      ENV{PATH}:
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Users\\Student\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Program Files\\Shield\\"
+        - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/SchoolVulkanTriangle"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64"
+        - "C:/Program Files (x86)/SchoolVulkanTriangle"
+...
+
+---
+events:
   -
     kind: "try_compile-v1"
     backtrace:
@@ -1675,30 +2365,22 @@ events:
     checks:
       - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
     directories:
-      source: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-nwlcvo"
-      binary: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-nwlcvo"
+      source: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-78k2hn"
+      binary: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-78k2hn"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
-      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_CXX_STDLIB_MODULES_JSON: "C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/../x86_64-w64-mingw32/lib/gcc/x86_64-w64-mingw32/16.2.0/libstdc++.modules.json"
       CMAKE_EXE_LINKER_FLAGS: ""
     buildResult:
       variable: "CMAKE_HAVE_LIBC_PTHREAD"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-nwlcvo'
+        Change Dir: 'C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-78k2hn'
         
-        Run Build Command(s): C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/cmake.exe -E env VERBOSE=1 C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/mingw32-make.exe -f Makefile cmTC_f0b2a/fast
-        C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/mingw32-make.exe  -f CMakeFiles\\cmTC_f0b2a.dir\\build.make CMakeFiles/cmTC_f0b2a.dir/build
-        mingw32-make.exe[1]: Entering directory `C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-nwlcvo'
-        Building CXX object CMakeFiles/cmTC_f0b2a.dir/src.cxx.obj
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe -DCMAKE_HAVE_LIBC_PTHREAD  -std=gnu++20 -o CMakeFiles\\cmTC_f0b2a.dir\\src.cxx.obj -c C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\build\\CMakeFiles\\CMakeScratch\\TryCompile-nwlcvo\\src.cxx
-        Linking CXX executable cmTC_f0b2a.exe
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin\\cmake.exe -E cmake_link_script CMakeFiles\\cmTC_f0b2a.dir\\link.txt --verbose=1
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin\\cmake.exe -E rm -f CMakeFiles\\cmTC_f0b2a.dir/objects.a
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\ar.exe qc CMakeFiles\\cmTC_f0b2a.dir/objects.a @CMakeFiles\\cmTC_f0b2a.dir\\objects1.rsp
-        C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe -Wl,--whole-archive CMakeFiles\\cmTC_f0b2a.dir/objects.a -Wl,--no-whole-archive -o cmTC_f0b2a.exe -Wl,--out-implib,libcmTC_f0b2a.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\\cmTC_f0b2a.dir\\linkLibs.rsp
-        mingw32-make.exe[1]: Leaving directory `C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-nwlcvo'
+        Run Build Command(s): C:/Users/Student/Documents/School-Vulkan-Triangle-main/ninja.exe -v cmTC_f10c0
+        [1/2] C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe -DCMAKE_HAVE_LIBC_PTHREAD  -std=gnu++20 -o CMakeFiles/cmTC_f10c0.dir/src.cxx.obj -c C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/CMakeScratch/TryCompile-78k2hn/src.cxx
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe   CMakeFiles/cmTC_f10c0.dir/src.cxx.obj -o cmTC_f10c0.exe -Wl,--out-implib,libcmTC_f10c0.dll.a -Wl,--major-image-version,0,--minor-image-version,0  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
         
       exitCode: 0
   -
@@ -1777,7 +2459,7 @@ events:
       version: "3.5.1"
     search_context:
       CMAKE_PREFIX_PATH:
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vulkan\\install"
+        - "C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install"
       ENV{PATH}:
         - "C:\\WINDOWS\\system32"
         - "C:\\WINDOWS"
@@ -1788,9 +2470,8 @@ events:
         - "C:\\Program Files\\Shield\\"
         - "C:\\Users\\Student\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\cmake-4.5.0-windows-x86_64\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\Vim\\vim92"
+        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main"
         - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin"
-        - "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\mingw\\bin"
       CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/SchoolVulkanTriangle"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "C:/Program Files"

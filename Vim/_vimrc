@@ -12,6 +12,7 @@ set number
 set formatoptions-=c
 set formatoptions-=r
 set formatoptions-=o
+set makeprg=cmake\ --build\ build
 
 " Use the internal diff if available.
 " Otherwise use the special 'diffexpr' for Windows.

@@ -24,9 +24,6 @@ CMAKE_AR:FILEPATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/ar.
 // MinSizeRel ...
 CMAKE_BUILD_TYPE:STRING=Release
 
-//Enable/Disable color output during build.
-CMAKE_COLOR_MAKEFILE:BOOL=ON
-
 //CXX compiler
 CMAKE_CXX_COMPILER:FILEPATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/c++.exe
 
@@ -74,10 +71,11 @@ CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING=
 //Flags used by the linker during RELWITHDEBINFO builds.
 CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 
-//Enable output of a compile_commands.json file listing the exact
-// compiler invocation for each translation unit. Implemented by
-// the Makefile and Ninja generators; ignored elsewhere.
-CMAKE_EXPORT_COMPILE_COMMANDS:UNINITIALIZED=ON
+//Enable/Disable output of build database during the build.
+CMAKE_EXPORT_BUILD_DATABASE:BOOL=
+
+//Enable/Disable output of compile commands during generation.
+CMAKE_EXPORT_COMPILE_COMMANDS:BOOL=
 
 //Value Computed by CMake.
 CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/pkgRedirects
@@ -91,8 +89,8 @@ CMAKE_INSTALL_PREFIX:PATH=C:/Program Files (x86)/SchoolVulkanTriangle
 //Path to a program.
 CMAKE_LINKER:FILEPATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bin/ld.exe
 
-//Path to a program.
-CMAKE_MAKE_PROGRAM:FILEPATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/mingw/bin/mingw32-make.exe
+//Program used to build from build.ninja files.
+CMAKE_MAKE_PROGRAM:FILEPATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/ninja.exe
 
 //Flags used by the linker during the creation of modules during
 // all build types.
@@ -127,7 +125,7 @@ CMAKE_OBJDUMP:FILEPATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/bi
 // find_package(), find_program(), find_library(), find_file(),
 // and find_path(). Empty by default; intended to be set by the
 // project or the user.
-CMAKE_PREFIX_PATH:UNINITIALIZED=%VULKAN_DIR%\install
+CMAKE_PREFIX_PATH:UNINITIALIZED=C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install
 
 //Value Computed by CMake
 CMAKE_PROJECT_COMPAT_VERSION:STATIC=
@@ -236,8 +234,8 @@ SchoolVulkanTriangle_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 SchoolVulkanTriangle_SOURCE_DIR:STATIC=C:/Users/Student/Documents/School-Vulkan-Triangle-main
 
-//The directory containing a CMake configuration file for VulkanLoader.
-VulkanLoader_DIR:PATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/cmake/VulkanLoader
+//No help, variable specified on the command line.
+VulkanLoader_DIR:UNINITIALIZED=C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/cmake/VulkanLoader
 
 //The directory containing a CMake configuration file for glfw3.
 glfw3_DIR:PATH=C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/cmake/glfw3
@@ -259,8 +257,6 @@ CMAKE_CACHE_MAJOR_VERSION:INTERNAL=4
 CMAKE_CACHE_MINOR_VERSION:INTERNAL=5
 //Patch version of cmake used to create the current loaded cache
 CMAKE_CACHE_PATCH_VERSION:INTERNAL=0
-//ADVANCED property for variable: CMAKE_COLOR_MAKEFILE
-CMAKE_COLOR_MAKEFILE-ADVANCED:INTERNAL=1
 //Path to CMake executable.
 CMAKE_COMMAND:INTERNAL=C:/Users/Student/Documents/School-Vulkan-Triangle-main/cmake-4.5.0-windows-x86_64/bin/cmake.exe
 //Path to cpack program executable.
@@ -306,10 +302,14 @@ CMAKE_EXE_LINKER_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1
 CMAKE_EXE_LINKER_FLAGS_RELEASE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO
 CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_EXPORT_BUILD_DATABASE
+CMAKE_EXPORT_BUILD_DATABASE-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_EXPORT_COMPILE_COMMANDS
+CMAKE_EXPORT_COMPILE_COMMANDS-ADVANCED:INTERNAL=1
 //Name of external makefile project generator.
 CMAKE_EXTRA_GENERATOR:INTERNAL=
 //Name of generator.
-CMAKE_GENERATOR:INTERNAL=MinGW Makefiles
+CMAKE_GENERATOR:INTERNAL=Ninja
 //Generator instance identifier.
 CMAKE_GENERATOR_INSTANCE:INTERNAL=
 //Name of generator platform.

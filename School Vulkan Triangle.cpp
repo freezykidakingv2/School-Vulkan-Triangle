@@ -95,6 +95,8 @@ private:
 
     VkPipeline graphicsPipeline;
 
+    std::vector<VkFramebuffer> swapChainFramebuffers;
+
     void initWindow() {
         glfwInit();
 
@@ -330,9 +332,21 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	colorAttachmentRef.layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 
 	VkSubpassDescription subpass{};
-	subpass.piplineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS;
+	subpass.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS;
 	subpass.colorAttachmentCount = 1;
 	subpass.pColorAttachments = &colorAttachmentRef;
+
+	VkRenderPassCreateInfo renderPassInfo{};
+	renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO;
+	renderPassInfo.attachmentCount = 1;
+	renderPassInfo.pAttachments = &colorAttachment;
+	renderPassInfo.subpassCount = 1;
+	renderPassInfo.pSubpasses = &subpass;
+
+	if (vkCreateRenderPass(device, &renderPassInfo, nullptr, &renderPass) != VK_SUCCESS)	    {
+
+		throw std::runtime_error("failed to create render pass!");
+	}
     }
 
     void createGraphicsPipeline() {
@@ -366,11 +380,11 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	   vertexInputInfo.pVertexAttributeDescriptions = nullptr;
 
 	   VkPipelineInputAssemblyStateCreateInfo inputAssembly{};
-	   inputAssembly.sType = VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_CREATE_INFO;
+	   inputAssembly.sType = VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO;
 	   inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
 	   inputAssembly.primitiveRestartEnable =  VK_FALSE;
 
-	   VkViewPort viewport{};
+	   VkViewport viewport{};
 	   viewport.x = 0.0f;
 	   viewport.y = 0.0f;
 	   viewport.width = (float) swapChainExtent.width;
@@ -388,7 +402,7 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	   viewportState.scissorCount = 1;
 
 	   VkPipelineRasterizationStateCreateInfo rasterizer{};
-	   rasterizer.sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_CREATE_INFO;
+	   rasterizer.sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO;
 	   rasterizer.depthClampEnable = VK_FALSE;
 	   rasterizer.rasterizerDiscardEnable = VK_FALSE;
 	   rasterizer.polygonMode = VK_POLYGON_MODE_FILL;
@@ -407,7 +421,7 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	   multisampling.minSampleShading = 1.0f;
 	   multisampling.pSampleMask = nullptr;
 	   multisampling.alphaToCoverageEnable = VK_FALSE;
-	   multisampling.alphatoOneEnable = VK_FALSE;
+	   multisampling.alphaToOneEnable = VK_FALSE;
 
 	   VkPipelineColorBlendAttachmentState colorBlendAttachment{};
 	   colorBlendAttachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT 
@@ -440,38 +454,26 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	    pipelineLayoutInfo.pPushConstantRanges = nullptr;
 
 	    if (vkCreatePipelineLayout(device, &pipelineLayoutInfo, nullptr, 
-				    &pipelineLayout) {
+				    &pipelineLayout)) {
 
 		throw std::runtime_error("failed to crreate pipeline layout!");
 	    }
 
-	   VkPipelineDynamicStateCreateInfo dynamicState{};
-	   dynamicState.sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO;
-	   dynamicState.dynamicStateCount = static_cast<uint32_t> 
-	   dynamicState.pDynamicStates =dynamicStates.data();
-
 	   std::vector<VkDynamicState> dynamicStates = {
 
-		   VK_DYNAMIC_STATE_VIEWPORT,
-		   VK_DYNAMIC_STATE_SCISSOR,
-		   VK_DYNAMIC_STATE_VIEWPORT,
-		   VK_DYNAMIC_STATE_SCISSOR
-	   };
+		VK_DYNAMIC_STATE_VIEWPORT,
+		VK_DYNAMIC_STATE_SCISSOR,
+		VK_DYNAMIC_STATE_VIEWPORT,
+		VK_DYNAMIC_STATE_SCISSOR
+											   	      };
 
-	VkRenderPassCreateInfo renderPassInfo{};
-	renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO;
-	renderPassInfo.attachmentCount = 1;
-	renderPassInfo.pAttachments = &colorAttachment;
-	renderPassInfo.subpassCount = 1;
-	renderPassInfo.pSubpasses = &subpass;
-
-	if (vkCreateRenderPass(device, &renderPassInfo, nullptr, &renderPass) != VK_SUCCESS)	    {
-
-		throw std::runtime_error("failed to create render pass!");
-	}
+	   VkPipelineDynamicStateCreateInfo dynamicState{};
+	   dynamicState.sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO;
+	   dynamicState.dynamicStateCount = static_cast<uint32_t>(dynamicStates.size()); 
+	   dynamicState.pDynamicStates = dynamicStates.data();
 
 	VkGraphicsPipelineCreateInfo pipelineInfo{};
-	pipelineInfo.sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO{};
+	pipelineInfo.sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO;
 	pipelineInfo.stageCount = 2;
 	pipelineInfo.pStages = shaderStages;
 	pipelineInfo.pVertexInputState = &vertexInputInfo;
@@ -479,9 +481,9 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	pipelineInfo.pViewportState = &viewportState;
 	pipelineInfo.pRasterizationState = &rasterizer;
 	pipelineInfo.pMultisampleState = &multisampling;
-	pipelineInfo.pDepthStenclilState = nullptr;
+	pipelineInfo.pDepthStencilState = nullptr;
 	pipelineInfo.pColorBlendState = &colorBlending;
-	pipelineInfo.pDynamicsState  &dynamicState;
+	pipelineInfo.pDynamicState = &dynamicState;
 	pipelineInfo.layout = pipelineLayout;
 	pipelineInfo.renderPass = renderPass;
 	pipelineInfo.subpass = 0;
@@ -489,7 +491,7 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	pipelineInfo.basePipelineIndex = -1;
 
 	if (vkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, 
-				&graphicsPipeline) {
+				&graphicsPipeline)) {
 
 		throw std::runtime_error("failed to create graphics pipeline!");		
 	}
