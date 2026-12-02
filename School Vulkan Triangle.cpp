@@ -97,6 +97,7 @@ private:
 
     std::vector<VkFramebuffer> swapChainFramebuffers;
 
+    VkCommandPool commandPool;
     VkCommandBuffer commandBuffer;
 
     void initWindow() {
@@ -539,10 +540,10 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 
 	VkCommandPoolCreateInfo poolInfo{};
 	poolInfo.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
-	poolInfo.flags = VK_STRUCTURE_TYPE_CREATE_RESET_COMMAND_BUFFER_BIT;
+	poolInfo.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
 	poolInfo.queueFamilyIndex = queueFamilyIndices.graphicsFamily.value();
 
-	if (vkCreateCommandPool(device, &poolInfo, nullptr, &commandPool) != Vk_SUCCESS) {
+	if (vkCreateCommandPool(device, &poolInfo, nullptr, &commandPool) != VK_SUCCESS) {
 
 		throw std::runtime_error("failed to create command pool!");
 	}
@@ -611,7 +612,7 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 
 	for (auto framebuffer : swapChainFramebuffers) {
 
-		vkDestroyFramebuffer(device, framebuffer, nullptr)
+		vkDestroyFramebuffer(device, framebuffer, nullptr);
 	}
 
 	vkDestroyPipeline(device, graphicsPipeline, nullptr);
