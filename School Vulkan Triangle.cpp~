@@ -117,6 +117,7 @@ private:
 	createImageViews();
 	createRenderPass();
 	createGraphicsPipeline();
+	createFrameBuffers();
     }
 
 SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice device) {
@@ -159,9 +160,8 @@ VkPresentModeKHR chooseSwapPresentMode(const std::vector<VkPresentModeKHR>& avai
 			if (availablePresentMode == VK_PRESENT_MODE_MAILBOX_KHR) { 
 				return availablePresentMode;
 			}	
-
-			return VK_PRESENT_MODE_FIFO_KHR;
 		}
+	return VK_PRESENT_MODE_FIFO_KHR;
 }
 
 VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
@@ -491,13 +491,40 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	pipelineInfo.basePipelineIndex = -1;
 
 	if (vkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, 
-				&graphicsPipeline) {
+				&graphicsPipeline)) {
 
 		throw std::runtime_error("failed to create graphics pipeline!");		
 	}
 
 	vkDestroyShaderModule(device, fragShaderModule, nullptr);
 	vkDestroyShaderModule(device, vertShaderModule, nullptr);
+    }
+
+    void createFrameBuffers() {
+
+	swapChainFramebuffers.resize(swapChainImageViews.size());	
+
+	for (size_t i = 0; i < swapChainImageViews.size(); i++) {
+
+		VkImageview attachments[] = {
+			
+			swapChainImageViews[i]
+		};
+
+		VkFramebufferCreateInfo framebufferInfo{};
+		framebufferInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
+		framebufferInfo.renderPass = renderPass;
+		framebufferInfo.attachmentCount = 1;
+		framebufferInfo.pAttachments = attachments;
+		framebufferInfo.width = swapChainExtent.width;
+		framebufferInfo.height = swapChainExtent.height;
+		framebufferInfo.layers = 1;
+
+		if (vkCreateFramebuffer(device, &framebufferInfo, nullptr, &swapChainFramebuffers[i]) != VK_SUCCESS) {
+
+			throw std::runtime_error("failed to create framebuffer!");
+		}
+	}
     }
 
     void mainLoop() {
