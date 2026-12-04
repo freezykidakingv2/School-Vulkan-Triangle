@@ -10,16 +10,23 @@ class HelloTriangleApplication {
 public:
 
     void run(); 
+    GLFWwindow* window;
+
+    VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
+
+    static VkRenderPass renderPass;
+
+    static VkDevice device;
+
+    static std::vector<VkImageView> swapChainImageViews;
+
+    std::vector<VkFramebuffer> swapChainFramebuffers;
 
 private:
-    GLFWwindow* window;
 
     VkInstance instance;
     VkDebugUtilsMessengerEXT debugMessenger;
     VkSurfaceKHR surface;
-
-    VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
-    VkDevice device;
 
     VkQueue graphicsQueue;
     VkQueue presentQueue;
@@ -29,14 +36,9 @@ private:
     VkFormat swapChainImageFormat; 
     VkExtent2D swapChainExtent; 
 
-    std::vector<VkImageView> swapChainImageViews;
-
-    VkRenderPass renderPass;
     VkPipelineLayout pipelineLayout;
 
     VkPipeline graphicsPipeline;
-
-    std::vector<VkFramebuffer> swapChainFramebuffers;
 
     VkCommandPool commandPool;
     VkCommandBuffer commandBuffer;
@@ -45,7 +47,7 @@ private:
     VkSemaphore renderFinishedSemaphore;
     VkFence inFlightFence;
 
-    struct SwapChainSupportDetails {};
+    struct SwapChainSupportDetails;
 
     void initWindow();
     void initVulkan();
@@ -67,5 +69,6 @@ private:
     
     SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice device); 
     static std::vector<char> readFile(const std::string& filename); 
+    VkShaderModule createShaderModule(const std::vector<char>& code); 
 
 };

@@ -1,7 +1,8 @@
 #define GLFW_INCLUDE_VULKAN 
 #include <vulkan/vulkan.h>	
-#include <fstream>
+#include <string>
 #include "HelloTriangleApplication.h"
+#include <stdexcept>
 
 void HelloTriangleApplication::createGraphicsPipeline() {
 	
