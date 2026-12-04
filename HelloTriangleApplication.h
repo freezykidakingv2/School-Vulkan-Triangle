@@ -9,8 +9,8 @@ const uint32_t HEIGHT = 600;
 class HelloTriangleApplication {
 public:
 
-    void run(); 
-    GLFWwindow* window;
+    static void run(); 
+    static GLFWwindow* window;
 
     static VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
 
@@ -31,25 +31,21 @@ public:
     static VkInstance instance;
     static VkDebugUtilsMessengerEXT debugMessenger;
     static VkSurfaceKHR surface;
-    static 
     static VkQueue graphicsQueue;
     static VkQueue presentQueue;
-    static 
     static VkSwapchainKHR swapChain;
     static std::vector<VkImage> swapChainImages;
     static VkFormat swapChainImageFormat; 
-    static 
-    static VkPipelineLayout pipelineLayout;
-    static 
     static VkPipeline graphicsPipeline;
-    static 
     static VkSemaphore imageAvailableSemaphore;
     static VkSemaphore renderFinishedSemaphore;
     static VkFence inFlightFence;
+
+	static struct SwapChainSupportDetails;
+
+	static SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice device);
  
 private:
-
-    struct SwapChainSupportDetails;
 
     void initWindow();
     void initVulkan();
@@ -69,8 +65,10 @@ private:
     void createCommandBuffer();
     void createSyncObjects();
     
-    SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice device); 
     static std::vector<char> readFile(const std::string& filename); 
+
     VkShaderModule createShaderModule(const std::vector<char>& code); 
+	
+	static QueueFamilyIndices findQueueFamilies(VkPhysicalDevice device); 
 
 };

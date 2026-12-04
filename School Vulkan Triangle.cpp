@@ -226,15 +226,17 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 
     void createImageViews() {
 
-	swapChainImageViews.resize(swapChainImages.size());		    
+	HelloTriangleApplication::swapChainImageViews.resize(
+		HelloTriangleApplication::swapChainImages.size());		    
 
-	for (size_t i = 0; i < swapChainImages.size(); i++) {
+	for (size_t i = 0; 
+			i < HelloTriangleApplication::swapChainImages.size(); i++) {
 	
 		VkImageViewCreateInfo createInfo{};
 		createInfo.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
-		createInfo.image = swapChainImages[i];
+		createInfo.image = HelloTriangleApplication::swapChainImages[i];
 		createInfo.viewType = VK_IMAGE_VIEW_TYPE_2D;
-		createInfo.format = swapChainImageFormat;
+		createInfo.format = HelloTriangleApplication::swapChainImageFormat;
 		createInfo.components.r = VK_COMPONENT_SWIZZLE_IDENTITY;
 		createInfo.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
 		createInfo.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
@@ -245,14 +247,16 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 		createInfo.subresourceRange.baseArrayLayer = 0;
 		createInfo.subresourceRange.layerCount = 1;
 
-		if (vkCreateImageView(device, &createInfo, nullptr, &swapChainImageViews[i]) 				!= VK_SUCCESS) {
+		if (vkCreateImageView(HelloTriangleApplication::device, 
+				&createInfo, nullptr, 
+				&HelloTriangleApplication::swapChainImageViews[i]) 							!= VK_SUCCESS) {
 
 			throw std::runtime_error("failed to create image views!"); 
 		}
 	}
 }
 
-    static std::vector<char> HelloTriangleApplication::readFile(
+     std::vector<char> HelloTriangleApplication::readFile(
             const std::string& filename) {
 
 	    std::ifstream file(filename, std::ios::ate | std::ios::binary);
@@ -295,7 +299,7 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
     void createRenderPass() {
 
 	VkAttachmentDescription colorAttachment{};
-	colorAttachment.format = swapChainImageFormat;
+	colorAttachment.format = HelloTriangleApplication::swapChainImageFormat;
 	colorAttachment.samples = VK_SAMPLE_COUNT_1_BIT;
 	colorAttachment.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
 	colorAttachment.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
@@ -519,11 +523,15 @@ void createCommandPool() {
 	   submitInfo.commandBufferCount = 1;
 	   submitInfo.pCommandBuffers = &HelloTriangleApplication::commandBuffer;
 
-	   VkSemaphore signalSemaphores[] = {renderFinishedSemaphore};
+	   VkSemaphore signalSemaphores[] = {
+           HelloTriangleApplication::renderFinishedSemaphore
+       };
+
 	   submitInfo.signalSemaphoreCount = 1;
 	   submitInfo.pSignalSemaphores = signalSemaphores;
 
-	   if (vkQueueSubmit(graphicsQueue, 1, &submitInfo, inFlightFence)			!= VK_SUCCESS) {
+	   if (vkQueueSubmit(HelloTriangleApplication::graphicsQueue, 1, 
+                   &submitInfo, HelloTriangleApplication::inFlightFence)			!= VK_SUCCESS) {
 		
 		throw std::runtime_error("failed to submit draw command buffer!");
 	   }
@@ -533,64 +541,148 @@ void createCommandPool() {
 	   presentInfo.waitSemaphoreCount = 1;
 	   presentInfo.pWaitSemaphores = signalSemaphores;
 
-	   VkSwapchainKHR swapChains[] = {swapChain};
+	   VkSwapchainKHR swapChains[] = {
+           HelloTriangleApplication::swapChain
+       };
 	   presentInfo.swapchainCount = 1;
 	   presentInfo.pSwapchains = swapChains;
 	   presentInfo.pImageIndices = &imageIndex;
 
 	   presentInfo.pResults = nullptr;
 
-	   vkQueuePresentKHR(presentQueue, &presentInfo);
+	   vkQueuePresentKHR(HelloTriangleApplication::presentQueue, 
+               &presentInfo);
     }
 
     void mainLoop() {
-        while (!glfwWindowShouldClose(window)) {
+        while (!glfwWindowShouldClose(HelloTriangleApplication::window)) {
             glfwPollEvents();
 	    drawFrame();
         }
 
-	vkDeviceWaitIdle(device);
+	vkDeviceWaitIdle(HelloTriangleApplication::device);
     }
 
     void cleanup() {
 
-	vkDestroySemaphore(device, imageAvailableSemaphore, nullptr);
-	vkDestroySemaphore(device, renderFinishedSemaphore, nullptr);
-	vkDestroyFence(device, inFlightFence, nullptr);
+	vkDestroySemaphore(HelloTriangleApplication::device, 
+            HelloTriangleApplication::imageAvailableSemaphore, nullptr);
 
-	vkDestroyCommandPool(device, commandPool, nullptr);
+	vkDestroySemaphore(HelloTriangleApplication::device, 
+            HelloTriangleApplication::renderFinishedSemaphore, nullptr);
 
-	for (auto framebuffer : swapChainFramebuffers) {
+	vkDestroyFence(HelloTriangleApplication::device, 
+            HelloTriangleApplication::inFlightFence, nullptr);
 
-		vkDestroyFramebuffer(device, framebuffer, nullptr);
+	vkDestroyCommandPool(HelloTriangleApplication::device, 
+            HelloTriangleApplication::commandPool, nullptr);
+
+	for (auto framebuffer : 
+            HelloTriangleApplication::swapChainFramebuffers) {
+
+		vkDestroyFramebuffer(HelloTriangleApplication::device, 
+                framebuffer, nullptr);
 	}
 
-	vkDestroyPipeline(device, graphicsPipeline, nullptr);
+	vkDestroyPipeline(HelloTriangleApplication::device, 
+            HelloTriangleApplication::graphicsPipeline, nullptr);
 
-	vkDestroyPipelineLayout(device, pipelineLayout, nullptr);
-	vkDestroyRenderPass(device, renderPass, nullptr);
+	vkDestroyPipelineLayout(HelloTriangleApplication::device, 
+            HelloTriangleApplication::pipelineLayout, nullptr);
 
-	for(auto imageView : swapChainImageViews) {
+	vkDestroyRenderPass(HelloTriangleApplication::device, 
+            HelloTriangleApplication::renderPass, nullptr);
 
-		vkDestroyImageView(device, imageView, nullptr);
+	for(auto imageView : HelloTriangleApplication::swapChainImageViews) {
+
+		vkDestroyImageView(HelloTriangleApplication::device, 
+                imageView, nullptr);
 	}
 
-	vkDestroySwapchainKHR(device, swapChain, nullptr);
-        vkDestroyDevice(device, nullptr);
+	vkDestroySwapchainKHR(HelloTriangleApplication::device, 
+            HelloTriangleApplication::swapChain, nullptr);
+
+        vkDestroyDevice(HelloTriangleApplication::device, nullptr);
 
         if (enableValidationLayers) {
-            DestroyDebugUtilsMessengerEXT(instance, debugMessenger, nullptr);
+            DestroyDebugUtilsMessengerEXT(
+                    HelloTriangleApplication::instance, 
+                    HelloTriangleApplication::debugMessenger, nullptr);
         }
 
-        vkDestroySurfaceKHR(instance, surface, nullptr);
-        vkDestroyInstance(instance, nullptr);
+        vkDestroySurfaceKHR(HelloTriangleApplication::instance, 
+                HelloTriangleApplication::surface, nullptr);
 
-        glfwDestroyWindow(window);
+        vkDestroyInstance(HelloTriangleApplication::instance, nullptr);
+
+        glfwDestroyWindow(HelloTriangleApplication::window);
 
         glfwTerminate();
     }
 
-    void createInstance() {
+bool checkValidationLayerSupport() {
+        uint32_t layerCount;
+        vkEnumerateInstanceLayerProperties(&layerCount, nullptr);
+
+        std::vector<VkLayerProperties> availableLayers(layerCount);
+        vkEnumerateInstanceLayerProperties(&layerCount, availableLayers.data());
+
+        for (const char* layerName : validationLayers) {
+            bool layerFound = false;
+
+            for (const auto& layerProperties : availableLayers) {
+                if (strcmp(layerName, layerProperties.layerName) == 0) {
+                    layerFound = true;
+                    break;
+                }
+            }
+
+            if (!layerFound) {
+                return false;
+            }
+        }
+
+        return true;
+}
+
+std::vector<const char*> getRequiredExtensions() {
+        uint32_t glfwExtensionCount = 0;
+        const char** glfwExtensions;
+        glfwExtensions = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
+
+        std::vector<const char*> extensions(glfwExtensions, glfwExtensions + glfwExtensionCount);
+
+        if (enableValidationLayers) {
+            extensions.push_back(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
+        }
+
+        return extensions;
+}
+
+    static VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(
+		VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity, 
+		VkDebugUtilsMessageTypeFlagsEXT messageType, 
+		const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData, 
+		void* pUserData) {
+
+        std::cerr << "validation layer: " << pCallbackData->pMessage << 
+		std::endl;
+	}
+
+
+    void populateDebugMessengerCreateInfo(
+		VkDebugUtilsMessengerCreateInfoEXT& createInfo) {
+        createInfo = {};
+        createInfo.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT;
+        createInfo.messageSeverity = VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT;
+
+        createInfo.messageType = VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT;
+
+        createInfo.pfnUserCallback = debugCallback;
+    }
+
+
+    void HelloTriangleApplication::createInstance() {
         if (enableValidationLayers && !checkValidationLayerSupport()) {
             throw std::runtime_error("validation layers requested, but not available!");
         }
@@ -629,15 +721,7 @@ void createCommandPool() {
         }
     }
 
-    void populateDebugMessengerCreateInfo(VkDebugUtilsMessengerCreateInfoEXT& createInfo) {
-        createInfo = {};
-        createInfo.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT;
-        createInfo.messageSeverity = VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT;
-        createInfo.messageType = VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT;
-        createInfo.pfnUserCallback = debugCallback;
-    }
-
-    void setupDebugMessenger() {
+    void HelloTriangleApplication::setupDebugMessenger() {
         if (!enableValidationLayers) return;
 
         VkDebugUtilsMessengerCreateInfoEXT createInfo;
@@ -648,13 +732,83 @@ void createCommandPool() {
         }
     }
 
-    void createSurface() {
+    void HelloTriangleApplication::createSurface() {
         if (glfwCreateWindowSurface(instance, window, nullptr, &surface) != VK_SUCCESS) {
             throw std::runtime_error("failed to create window surface!");
         }
     }
 
-    void pickPhysicalDevice() {
+    QueueFamilyIndices HelloTriangleApplication::findQueueFamilies(
+		VkPhysicalDevice device) {
+
+        QueueFamilyIndices indices;
+
+        uint32_t queueFamilyCount = 0;
+        vkGetPhysicalDeviceQueueFamilyProperties(device, &queueFamilyCount, nullptr);
+
+        std::vector<VkQueueFamilyProperties> queueFamilies(queueFamilyCount);
+        vkGetPhysicalDeviceQueueFamilyProperties(device, &queueFamilyCount, queueFamilies.data());
+
+        int i = 0;
+        for (const auto& queueFamily : queueFamilies) {
+            if (queueFamily.queueFlags & VK_QUEUE_GRAPHICS_BIT) {
+                indices.graphicsFamily = i;
+            }
+
+            VkBool32 presentSupport = false;
+            vkGetPhysicalDeviceSurfaceSupportKHR(device, i, surface, &presentSupport);
+
+            if (presentSupport) {
+                indices.presentFamily = i;
+            }
+
+            if (indices.isComplete()) {
+                break;
+            }
+
+            i++;
+        }
+
+        return indices;
+    }
+
+	bool checkDeviceExtensionSupport(VkPhysicalDevice device) {
+	
+		uint32_t extensionCount;
+		vkEnumerateDeviceExtensionProperties(device, nullptr, &extensionCount, nullptr);	
+		
+		std::vector<VkExtensionProperties> availableExtensions(extensionCount);
+		vkEnumerateDeviceExtensionProperties(device, nullptr, &extensionCount, availableExtensions.data());	
+
+		std::set<std::string> requiredExtensions(deviceExtensions.begin(), deviceExtensions.end());
+		
+		for (const auto& extension : availableExtensions) {
+			requiredExtensions.erase(extension.extensionName);	
+		}
+
+		return requiredExtensions.empty();
+	} 
+
+
+    bool isDeviceSuitable(VkPhysicalDevice device) {
+
+        std::cout << "Checking if the device is suitable" << '\n';
+
+        QueueFamilyIndices indices = HelloTriangleApplication::findQueueFamilies(device);
+
+	bool extensionsSupported = checkDeviceExtensionSupport(device);
+	
+	bool swapChainAdequate = false;
+
+	if (extensionsSupported) {
+		HelloTriangleApplication::SwapChainSupportDetails swapChainSupport = HelloTriangleApplication::querySwapChainSupport(device);
+	swapChainAdequate = !swapChainSupport.formats.empty() && !swapChainSupport.presentModes.empty();
+	}
+
+	return indices.isComplete() && extensionsSupported && swapChainAdequate; 
+}
+
+    void HelloTriangleApplication::pickPhysicalDevice() {
         uint32_t deviceCount = 0;
         vkEnumeratePhysicalDevices(instance, &deviceCount, nullptr);
 
@@ -677,7 +831,7 @@ void createCommandPool() {
         }
     }
 
-    void createLogicalDevice() {
+    void HelloTriangleApplication::createLogicalDevice() {
 
         std::cout << "Creating logical device" << '\n';
 
@@ -726,117 +880,3 @@ void createCommandPool() {
         vkGetDeviceQueue(device, indices.graphicsFamily.value(), 0, &graphicsQueue);
         vkGetDeviceQueue(device, indices.presentFamily.value(), 0, &presentQueue);
     }
-
-	bool checkDeviceExtensionSupport(VkPhysicalDevice device) {
-	
-		uint32_t extensionCount;
-		vkEnumerateDeviceExtensionProperties(device, nullptr, &extensionCount, nullptr);	
-		
-		std::vector<VkExtensionProperties> availableExtensions(extensionCount);
-		vkEnumerateDeviceExtensionProperties(device, nullptr, &extensionCount, availableExtensions.data());	
-
-		std::set<std::string> requiredExtensions(deviceExtensions.begin(), deviceExtensions.end());
-		
-		for (const auto& extension : availableExtensions) {
-			requiredExtensions.erase(extension.extensionName);	
-		}
-
-		return requiredExtensions.empty();
-	} 
-
-    bool isDeviceSuitable(VkPhysicalDevice device) {
-
-        std::cout << "Checking if the device is suitable" << '\n';
-
-        QueueFamilyIndices indices = findQueueFamilies(device);
-
-	bool extensionsSupported = checkDeviceExtensionSupport(device);
-	
-	bool swapChainAdequate = false;
-
-	if (extensionsSupported) {
-		SwapChainSupportDetails swapChainSupport = querySwapChainSupport(device);
-	swapChainAdequate = !swapChainSupport.formats.empty() && !swapChainSupport.presentModes.empty();
-	}
-
-	return indices.isComplete() && extensionsSupported && swapChainAdequate; 
-    }
-
-    QueueFamilyIndices findQueueFamilies(VkPhysicalDevice device) {
-        QueueFamilyIndices indices;
-
-        uint32_t queueFamilyCount = 0;
-        vkGetPhysicalDeviceQueueFamilyProperties(device, &queueFamilyCount, nullptr);
-
-        std::vector<VkQueueFamilyProperties> queueFamilies(queueFamilyCount);
-        vkGetPhysicalDeviceQueueFamilyProperties(device, &queueFamilyCount, queueFamilies.data());
-
-        int i = 0;
-        for (const auto& queueFamily : queueFamilies) {
-            if (queueFamily.queueFlags & VK_QUEUE_GRAPHICS_BIT) {
-                indices.graphicsFamily = i;
-            }
-
-            VkBool32 presentSupport = false;
-            vkGetPhysicalDeviceSurfaceSupportKHR(device, i, surface, &presentSupport);
-
-            if (presentSupport) {
-                indices.presentFamily = i;
-            }
-
-            if (indices.isComplete()) {
-                break;
-            }
-
-            i++;
-        }
-
-        return indices;
-    }
-
-    std::vector<const char*> getRequiredExtensions() {
-        uint32_t glfwExtensionCount = 0;
-        const char** glfwExtensions;
-        glfwExtensions = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
-
-        std::vector<const char*> extensions(glfwExtensions, glfwExtensions + glfwExtensionCount);
-
-        if (enableValidationLayers) {
-            extensions.push_back(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
-        }
-
-        return extensions;
-    }
-
-    bool checkValidationLayerSupport() {
-        uint32_t layerCount;
-        vkEnumerateInstanceLayerProperties(&layerCount, nullptr);
-
-        std::vector<VkLayerProperties> availableLayers(layerCount);
-        vkEnumerateInstanceLayerProperties(&layerCount, availableLayers.data());
-
-        for (const char* layerName : validationLayers) {
-            bool layerFound = false;
-
-            for (const auto& layerProperties : availableLayers) {
-                if (strcmp(layerName, layerProperties.layerName) == 0) {
-                    layerFound = true;
-                    break;
-                }
-            }
-
-            if (!layerFound) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    static VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity, VkDebugUtilsMessageTypeFlagsEXT messageType, const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData, void* pUserData) {
-        std::cerr << "validation layer: " << pCallbackData->pMessage << std::endl;
-
-        return VK_FALSE;
-    }
-};
-
