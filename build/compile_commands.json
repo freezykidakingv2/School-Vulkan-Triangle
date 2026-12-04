@@ -1,0 +1,20 @@
+[
+{
+  "directory": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build",
+  "command": "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe -isystem C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/include -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles\\SchoolVulkanTriangle.dir\\School_Vulkan_Triangle.cpp.obj -c \"C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\School Vulkan Triangle.cpp\"",
+  "file": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/School Vulkan Triangle.cpp",
+  "output": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj"
+},
+{
+  "directory": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build",
+  "command": "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe -isystem C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/include -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles\\SchoolVulkanTriangle.dir\\main.cpp.obj -c C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\main.cpp",
+  "file": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/main.cpp",
+  "output": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/SchoolVulkanTriangle.dir/main.cpp.obj"
+},
+{
+  "directory": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build",
+  "command": "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe -isystem C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/include -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles\\SchoolVulkanTriangle.dir\\GraphicsPipeline.cpp.obj -c C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\GraphicsPipeline.cpp",
+  "file": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/GraphicsPipeline.cpp",
+  "output": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build/CMakeFiles/SchoolVulkanTriangle.dir/GraphicsPipeline.cpp.obj"
+}
+]

@@ -15,7 +15,7 @@ public:
         cleanup();
     }
 
-	private:
+private:
     GLFWwindow* window;
 
     VkInstance instance;

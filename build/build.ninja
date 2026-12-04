@@ -58,6 +58,24 @@ build CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj: CXX_CO
   OBJECT_FILE_DIR = CMakeFiles\SchoolVulkanTriangle.dir
   TARGET_SUPPORT_DIR = CMakeFiles\SchoolVulkanTriangle.dir
 
+build CMakeFiles/SchoolVulkanTriangle.dir/main.cpp.obj: CXX_COMPILER__SchoolVulkanTriangle_unscanned_Release C$:/Users/Student/Documents/School-Vulkan-Triangle-main/main.cpp || cmake_object_order_depends_target_SchoolVulkanTriangle
+  CONFIG = Release
+  DEP_FILE = CMakeFiles\SchoolVulkanTriangle.dir\main.cpp.obj.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++20
+  INCLUDES = -isystem C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/include
+  OBJECT_DIR = CMakeFiles\SchoolVulkanTriangle.dir
+  OBJECT_FILE_DIR = CMakeFiles\SchoolVulkanTriangle.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\SchoolVulkanTriangle.dir
+
+build CMakeFiles/SchoolVulkanTriangle.dir/GraphicsPipeline.cpp.obj: CXX_COMPILER__SchoolVulkanTriangle_unscanned_Release C$:/Users/Student/Documents/School-Vulkan-Triangle-main/GraphicsPipeline.cpp || cmake_object_order_depends_target_SchoolVulkanTriangle
+  CONFIG = Release
+  DEP_FILE = CMakeFiles\SchoolVulkanTriangle.dir\GraphicsPipeline.cpp.obj.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++20
+  INCLUDES = -isystem C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/include
+  OBJECT_DIR = CMakeFiles\SchoolVulkanTriangle.dir
+  OBJECT_FILE_DIR = CMakeFiles\SchoolVulkanTriangle.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\SchoolVulkanTriangle.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target SchoolVulkanTriangle
@@ -66,12 +84,12 @@ build CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj: CXX_CO
 #############################################
 # Link the executable SchoolVulkanTriangle.exe
 
-build SchoolVulkanTriangle.exe: CXX_EXECUTABLE_LINKER__SchoolVulkanTriangle_Release CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj | C$:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/libglfw3.a C$:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/libvulkan-1.dll.a
+build SchoolVulkanTriangle.exe: CXX_EXECUTABLE_LINKER__SchoolVulkanTriangle_Release CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj CMakeFiles/SchoolVulkanTriangle.dir/main.cpp.obj CMakeFiles/SchoolVulkanTriangle.dir/GraphicsPipeline.cpp.obj | C$:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/libglfw3.a C$:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/libvulkan-1.dll.a
   CONFIG = Release
   FLAGS = -O3 -DNDEBUG
   LINK_LIBRARIES = C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/libglfw3.a  C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/lib/libvulkan-1.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\SchoolVulkanTriangle.dir
-  POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Student\Documents\School-Vulkan-Triangle-main\build && C:\Users\Student\Documents\School-Vulkan-Triangle-main\cmake-4.5.0-windows-x86_64\bin\cmake.exe -E copy_if_different C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/bin/vulkan-1.dll C:/Users/Student/Documents/School-Vulkan-Triangle-main/build"
+  POST_BUILD = C:\Windows\system32\cmd.exe /C "cd /D C:\Users\Student\Documents\School-Vulkan-Triangle-main\build && C:\Users\Student\Documents\School-Vulkan-Triangle-main\cmake-4.5.0-windows-x86_64\bin\cmake.exe -E copy_if_different C:/Users/Student/Documents/School-Vulkan-Triangle-main/Vulkan/install/bin/vulkan-1.dll C:/Users/Student/Documents/School-Vulkan-Triangle-main/build"
   PRE_LINK = cd .
   TARGET_FILE = SchoolVulkanTriangle.exe
   TARGET_IMPLIB = libSchoolVulkanTriangle.dll.a
@@ -83,7 +101,7 @@ build SchoolVulkanTriangle.exe: CXX_EXECUTABLE_LINKER__SchoolVulkanTriangle_Rele
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Student\Documents\School-Vulkan-Triangle-main\build && C:\Users\Student\Documents\School-Vulkan-Triangle-main\cmake-4.5.0-windows-x86_64\bin\cmake-gui.exe -SC:\Users\Student\Documents\School-Vulkan-Triangle-main -BC:\Users\Student\Documents\School-Vulkan-Triangle-main\build"
+  COMMAND = C:\Windows\system32\cmd.exe /C "cd /D C:\Users\Student\Documents\School-Vulkan-Triangle-main\build && C:\Users\Student\Documents\School-Vulkan-Triangle-main\cmake-4.5.0-windows-x86_64\bin\cmake-gui.exe -SC:\Users\Student\Documents\School-Vulkan-Triangle-main -BC:\Users\Student\Documents\School-Vulkan-Triangle-main\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -95,7 +113,7 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\Student\Documents\School-Vulkan-Triangle-main\build && C:\Users\Student\Documents\School-Vulkan-Triangle-main\cmake-4.5.0-windows-x86_64\bin\cmake.exe --regenerate-during-build -SC:\Users\Student\Documents\School-Vulkan-Triangle-main -BC:\Users\Student\Documents\School-Vulkan-Triangle-main\build"
+  COMMAND = C:\Windows\system32\cmd.exe /C "cd /D C:\Users\Student\Documents\School-Vulkan-Triangle-main\build && C:\Users\Student\Documents\School-Vulkan-Triangle-main\cmake-4.5.0-windows-x86_64\bin\cmake.exe --regenerate-during-build -SC:\Users\Student\Documents\School-Vulkan-Triangle-main -BC:\Users\Student\Documents\School-Vulkan-Triangle-main\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
