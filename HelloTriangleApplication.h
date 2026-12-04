@@ -45,6 +45,8 @@ private:
     VkSemaphore renderFinishedSemaphore;
     VkFence inFlightFence;
 
+    struct SwapChainSupportDetails {};
+
     void initWindow();
     void initVulkan();
     void mainLoop();
@@ -62,6 +64,8 @@ private:
     void createCommandPool();
     void createCommandBuffer();
     void createSyncObjects();
-
+    
+    SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice device); 
+    static std::vector<char> readFile(const std::string& filename); 
 
 };

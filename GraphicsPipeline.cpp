@@ -1,6 +1,9 @@
-   #define GLFW_INCLUDE_VULKAN 
+#define GLFW_INCLUDE_VULKAN 
+#include <vulkan/vulkan.h>	
+#include <fstream>
+#include "HelloTriangleApplication.h"
 
-void createGraphicsPipeline() {
+void HelloTriangleApplication::createGraphicsPipeline() {
 	
 	   auto vertShaderCode = readFile("shaders/vert.spv");
 	   auto fragShaderCode = readFile("shaders/frag.spv");
