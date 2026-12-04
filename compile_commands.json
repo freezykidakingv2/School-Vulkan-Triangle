@@ -1,0 +1,8 @@
+[
+{
+  "directory": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/build",
+  "command": "C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\bin\\c++.exe  @CMakeFiles\\SchoolVulkanTriangle.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles\\SchoolVulkanTriangle.dir\\School_Vulkan_Triangle.cpp.obj -c \"C:\\Users\\Student\\Documents\\School-Vulkan-Triangle-main\\School Vulkan Triangle.cpp\"",
+  "file": "C:/Users/Student/Documents/School-Vulkan-Triangle-main/School Vulkan Triangle.cpp",
+  "output": "CMakeFiles/SchoolVulkanTriangle.dir/School_Vulkan_Triangle.cpp.obj"
+}
+]
