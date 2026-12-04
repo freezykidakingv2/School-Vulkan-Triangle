@@ -16,6 +16,8 @@ find_package(glfw3 CONFIG REQUIRED)
 # Create the executable
 add_executable(SchoolVulkanTriangle
     "School Vulkan Triangle.cpp"
+    "main.cpp"
+    "GraphicsPipeline.cpp"
 )
 
 # Include GLM headers
