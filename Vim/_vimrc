@@ -14,6 +14,11 @@ set formatoptions-=r
 set formatoptions-=o
 set makeprg=cmake\ --build\ build
 
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set expandtab
+
 " Use the internal diff if available.
 " Otherwise use the special 'diffexpr' for Windows.
 

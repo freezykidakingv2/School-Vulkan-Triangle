@@ -45,10 +45,23 @@ private:
     VkSemaphore renderFinishedSemaphore;
     VkFence inFlightFence;
 
-void initWindow();
-void initVulkan();
-void mainLoop();
-void cleanup();
+    void initWindow();
+    void initVulkan();
+    void mainLoop();
+    void cleanup();
+    void createInstance();
+    void setupDebugMessenger();
+    void createSurface();
+    void pickPhysicalDevice();
+    void createLogicalDevice();
+    void createSwapChain();
+    void createImageViews();
+    void createRenderPass();
+    void createGraphicsPipeline();
+    void createFrameBuffers();
+    void createCommandPool();
+    void createCommandBuffer();
+    void createSyncObjects();
 
 
 };

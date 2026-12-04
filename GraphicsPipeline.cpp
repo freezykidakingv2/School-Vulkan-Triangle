@@ -1,7 +1,7 @@
    #define GLFW_INCLUDE_VULKAN 
 
-	void createGraphicsPipeline() {
-
+void createGraphicsPipeline() {
+	
 	   auto vertShaderCode = readFile("shaders/vert.spv");
 	   auto fragShaderCode = readFile("shaders/frag.spv");
 		
@@ -137,5 +137,5 @@
 
 	vkDestroyShaderModule(device, fragShaderModule, nullptr);
 	vkDestroyShaderModule(device, vertShaderModule, nullptr);
-    }
+}
 

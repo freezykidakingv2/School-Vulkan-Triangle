@@ -13,7 +13,7 @@
 #include <set>
 #include <cstdint>
 #include <fstream>
-#include <HelloTriangleApplication.h>
+#include "HelloTriangleApplication.h"
 
 const std::vector<const char*> validationLayers = {
     "VK_LAYER_KHRONOS_validation"
