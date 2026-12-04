@@ -1,4 +1,6 @@
 #include <iostream>
+#include <stdexcept>
+#include "HelloTriangleApplication.h"
 
 int main() {
     

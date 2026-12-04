@@ -13,7 +13,7 @@
 #include <set>
 #include <cstdint>
 #include <fstream>
-#include <HelloTriangleApplication.h>
+#include "HelloTriangleApplication.h"
 
 const std::vector<const char*> validationLayers = {
     "VK_LAYER_KHRONOS_validation"
@@ -60,8 +60,15 @@ struct SwapChainSupportDetails {
 	std::vector<VkPresentModeKHR> presentModes;	
 };
 
-class HelloTriangleApplication {
-    void initWindow() {
+void HelloTriangleApplication::run() {
+	initWindow();
+        initVulkan();
+        mainLoop();
+        cleanup();
+}
+
+
+    void HelloTriangleApplication::initWindow() {
         glfwInit();
 
         glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
@@ -71,7 +78,7 @@ class HelloTriangleApplication {
 
     }
 
-    void initVulkan() {
+    void HelloTriangleApplication::initVulkan() {
         createInstance();
         setupDebugMessenger();
         createSurface();
