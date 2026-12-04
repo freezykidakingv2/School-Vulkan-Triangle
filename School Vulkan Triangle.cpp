@@ -342,14 +342,14 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 
     void createFrameBuffers() {
 
-	swapChainFramebuffers.resize(
+        HelloTriangleApplication::swapChainFramebuffers.resize(
             HelloTriangleApplication::swapChainImageViews.size());	
 
-	for (size_t i = 0; i < swapChainImageViews.size(); i++) {
+	for (size_t i = 0; i < HelloTriangleApplication::swapChainImageViews.size(); i++) {
 
 		VkImageView attachments[] = {
 			
-			swapChainImageViews[i]
+            HelloTriangleApplication::swapChainImageViews[i]
 		};
 
 		VkFramebufferCreateInfo framebufferInfo{};
@@ -357,41 +357,50 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 		framebufferInfo.renderPass = HelloTriangleApplication::renderPass;
 		framebufferInfo.attachmentCount = 1;
 		framebufferInfo.pAttachments = attachments;
-		framebufferInfo.width = swapChainExtent.width;
-		framebufferInfo.height = swapChainExtent.height;
+		framebufferInfo.width = 
+            HelloTriangleApplication::swapChainExtent.width;
+		framebufferInfo.height = 
+            HelloTriangleApplication::swapChainExtent.height;
 		framebufferInfo.layers = 1;
 
-		if (vkCreateFramebuffer(device, &framebufferInfo, nullptr, &swapChainFramebuffers[i]) != VK_SUCCESS) {
+		if (vkCreateFramebuffer(
+                HelloTriangleApplication::device, 
+                &framebufferInfo, nullptr, 
+                &HelloTriangleApplication::swapChainFramebuffers[i]) 
+                != VK_SUCCESS) {
 
 			throw std::runtime_error("failed to create framebuffer!");
 		}
 	}
     }
 
-    void createCommandPool() {
+void createCommandPool() {
 
-	QueueFamilyIndices queueFamilyIndices = findQueueFamilies(physicalDevice);
+	QueueFamilyIndices queueFamilyIndices = findQueueFamilies(
+            HelloTriangleApplication::physicalDevice);
 
 	VkCommandPoolCreateInfo poolInfo{};
 	poolInfo.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
 	poolInfo.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
 	poolInfo.queueFamilyIndex = queueFamilyIndices.graphicsFamily.value();
 
-	if (vkCreateCommandPool(device, &poolInfo, nullptr, &commandPool) != VK_SUCCESS) {
+	if (vkCreateCommandPool(HelloTriangleApplication::device, 
+            &poolInfo, nullptr, &HelloTriangleApplication::commandPool) 
+            != VK_SUCCESS) {
 
 		throw std::runtime_error("failed to create command pool!");
 	}
-    }
+}
 
     void createCommandBuffer() {
 
 	VkCommandBufferAllocateInfo allocInfo{};
 	allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;	
-	allocInfo.commandPool = commandPool;
+    allocInfo.commandPool = HelloTriangleApplication::commandPool;
 	allocInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
 	allocInfo.commandBufferCount = 1;
 
-	if (vkAllocateCommandBuffers(device, &allocInfo, &commandBuffer) != VK_SUCCESS) {
+	if (vkAllocateCommandBuffers(HelloTriangleApplication::device, &allocInfo, &HelloTriangleApplication::commandBuffer) != VK_SUCCESS) {
 
 		throw std::runtime_error("failed to allocate command buffers!");
 	}
@@ -411,10 +420,10 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 
 	VkRenderPassBeginInfo renderPassInfo{};
 	renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
-	renderPassInfo.renderPass = renderPass;
-	renderPassInfo.framebuffer = swapChainFramebuffers[imageIndex];
+	renderPassInfo.renderPass = HelloTriangleApplication::renderPass;
+	renderPassInfo.framebuffer = HelloTriangleApplication::swapChainFramebuffers[imageIndex];
 	renderPassInfo.renderArea.offset = {0, 0};
-	renderPassInfo.renderArea.extent = swapChainExtent;
+	renderPassInfo.renderArea.extent = HelloTriangleApplication::swapChainExtent;
 
 	VkClearValue clearColor = {{{0.0f, 0.0f, 0.0f, 1.0f}}};
 	renderPassInfo.clearValueCount = 1;
@@ -422,20 +431,20 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 
 	vkCmdBeginRenderPass(commandBuffer, &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
 	
-	vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, graphicsPipeline);
+	vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, HelloTriangleApplication::graphicsPipeline);
 
     	   VkViewport viewport{};
 	   viewport.x = 0.0f;
 	   viewport.y = 0.0f;
-	   viewport.width = (float) swapChainExtent.width;
-	   viewport.height = (float) swapChainExtent.height;
+	   viewport.width = (float) HelloTriangleApplication::swapChainExtent.width;
+	   viewport.height = (float) HelloTriangleApplication::swapChainExtent.height;
 	   viewport.minDepth = 0.0f;
 	   viewport.maxDepth = 1.0f;
 	   vkCmdSetViewport(commandBuffer, 0, 1, &viewport);
 
 	   VkRect2D scissor{};
 	   scissor.offset = {0, 0};
-	   scissor.extent = swapChainExtent;
+	   scissor.extent = HelloTriangleApplication::swapChainExtent;
 	   vkCmdSetScissor(commandBuffer, 0, 1, &scissor);
 
 	vkCmdDraw(commandBuffer, 3, 1, 0, 0);
@@ -446,7 +455,7 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 
 		throw std::runtime_error("failed to record command buffer!");
 	}
-    }
+}
 
     void createSyncObjects() {
 
@@ -459,12 +468,18 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 
 	    if (
 		vkCreateSemaphore(
-		device, &semaphoreInfo, nullptr, &imageAvailableSemaphore) 			!= VK_SUCCESS ||
+		HelloTriangleApplication::device, &semaphoreInfo, nullptr, 
+        &HelloTriangleApplication::imageAvailableSemaphore) 
+        != VK_SUCCESS ||
+
 		vkCreateSemaphore(
-		device, &semaphoreInfo, nullptr, &renderFinishedSemaphore)
-		      != VK_SUCCESS ||
-	        vkCreateFence(
-		device, &fenceInfo, nullptr, &inFlightFence)
+		HelloTriangleApplication::device, &semaphoreInfo, nullptr, 
+        &HelloTriangleApplication::renderFinishedSemaphore)
+        != VK_SUCCESS ||
+
+        vkCreateFence(
+		HelloTriangleApplication::device, &fenceInfo, nullptr, 
+        &HelloTriangleApplication::inFlightFence)
   		      != VK_SUCCESS		
 		) {
 
@@ -475,21 +490,26 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 
     void drawFrame() {
 
-	   vkWaitForFences(device, 1, &inFlightFence, VK_TRUE, UINT64_MAX); 
-	   vkResetFences(device, 1, &inFlightFence);
+	   vkWaitForFences(HelloTriangleApplication::device, 1, 
+               &HelloTriangleApplication::inFlightFence, VK_TRUE, 
+               UINT64_MAX); 
+       
+	   vkResetFences(HelloTriangleApplication::device, 1, 
+               &HelloTriangleApplication::inFlightFence);
 
 	   uint32_t imageIndex;
-	   vkAcquireNextImageKHR(device, swapChain, UINT64_MAX, 
-		imageAvailableSemaphore, VK_NULL_HANDLE, &imageIndex);
+	   vkAcquireNextImageKHR(HelloTriangleApplication::device, 
+               HelloTriangleApplication::swapChain, UINT64_MAX, 
+		HelloTriangleApplication::imageAvailableSemaphore, VK_NULL_HANDLE,          &imageIndex);
 
-	   vkResetCommandBuffer(commandBuffer, 0);
+	   vkResetCommandBuffer(HelloTriangleApplication::commandBuffer, 0);
 
-	   recordCommandBuffer(commandBuffer, imageIndex);
+	   recordCommandBuffer(HelloTriangleApplication::commandBuffer, imageIndex);
 
 	   VkSubmitInfo submitInfo{};
 	   submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
 
-	   VkSemaphore waitSemaphores[] = {imageAvailableSemaphore};
+	   VkSemaphore waitSemaphores[] = {HelloTriangleApplication::imageAvailableSemaphore};
 	   VkPipelineStageFlags waitStages[] = {
 		   VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT
 	   };
@@ -497,7 +517,7 @@ VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) {
 	   submitInfo.pWaitSemaphores = waitSemaphores;
 	   submitInfo.pWaitDstStageMask = waitStages;
 	   submitInfo.commandBufferCount = 1;
-	   submitInfo.pCommandBuffers = &commandBuffer;
+	   submitInfo.pCommandBuffers = &HelloTriangleApplication::commandBuffer;
 
 	   VkSemaphore signalSemaphores[] = {renderFinishedSemaphore};
 	   submitInfo.signalSemaphoreCount = 1;

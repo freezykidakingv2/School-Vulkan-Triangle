@@ -12,7 +12,7 @@ public:
     void run(); 
     GLFWwindow* window;
 
-    VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
+    static VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
 
     static VkRenderPass renderPass;
 
@@ -20,32 +20,34 @@ public:
 
     static std::vector<VkImageView> swapChainImageViews;
 
-    std::vector<VkFramebuffer> swapChainFramebuffers;
+    static std::vector<VkFramebuffer> swapChainFramebuffers;
 
+    static VkExtent2D swapChainExtent;
+
+    static VkCommandPool commandPool;
+
+    static VkCommandBuffer commandBuffer;
+    
+    static VkInstance instance;
+    static VkDebugUtilsMessengerEXT debugMessenger;
+    static VkSurfaceKHR surface;
+    static 
+    static VkQueue graphicsQueue;
+    static VkQueue presentQueue;
+    static 
+    static VkSwapchainKHR swapChain;
+    static std::vector<VkImage> swapChainImages;
+    static VkFormat swapChainImageFormat; 
+    static 
+    static VkPipelineLayout pipelineLayout;
+    static 
+    static VkPipeline graphicsPipeline;
+    static 
+    static VkSemaphore imageAvailableSemaphore;
+    static VkSemaphore renderFinishedSemaphore;
+    static VkFence inFlightFence;
+ 
 private:
-
-    VkInstance instance;
-    VkDebugUtilsMessengerEXT debugMessenger;
-    VkSurfaceKHR surface;
-
-    VkQueue graphicsQueue;
-    VkQueue presentQueue;
-
-    VkSwapchainKHR swapChain;
-    std::vector<VkImage> swapChainImages;
-    VkFormat swapChainImageFormat; 
-    VkExtent2D swapChainExtent; 
-
-    VkPipelineLayout pipelineLayout;
-
-    VkPipeline graphicsPipeline;
-
-    VkCommandPool commandPool;
-    VkCommandBuffer commandBuffer;
-
-    VkSemaphore imageAvailableSemaphore;
-    VkSemaphore renderFinishedSemaphore;
-    VkFence inFlightFence;
 
     struct SwapChainSupportDetails;
 
